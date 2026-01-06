@@ -32,6 +32,41 @@ RADIUS  radius of the circle."
   RADIUS)
 
 
+(defun geometry--point= (POINT1 POINT2)
+  "Checks if POINT1 and POINT2 are the same.
+
+POINT1 and POINT2 are `geometry--point's."
+
+  (let*
+      ((x1                 (geometry--point-X POINT1))
+       (y1                 (geometry--point-Y POINT1))
+       (x2                 (geometry--point-X POINT2))
+       (y2                 (geometry--point-Y POINT2)))
+
+    (cl-check-type POINT1 geometry--point)
+    (cl-check-type POINT2 geometry--point)
+    
+    (and
+     (= x1 y1)
+     (= x2 y2))))
+
+
+(defun geometry--point-isnan (POINT)
+  "Checks if POINT is NaN.
+
+POINT is a `geometry--point'."
+  
+  (cl-check-type POINT geometry--point)
+
+  (let*
+      ((x                 (geometry--point-X POINT))
+       (y                 (geometry--point-Y POINT)))
+
+    (or
+     (and (floatp x) (isnan x))
+     (and (floatp y) (isnan y)))))
+
+
 (defun geometry--gradient (LINE)
   "Returns the gradient of LINE.
 
@@ -62,7 +97,7 @@ LINE is a `geometry--line'."
   (cl-check-type LINE geometry--line)
 
   (let*
-      ((gradinet       (geometry--gradient LINE))
+      ((gradient       (geometry--gradient LINE))
        (point          (geometry--line-P1 LINE))
        (x              (geometry--point-X point))
        (y              (geometry--point-Y point)))
@@ -97,7 +132,7 @@ LINE1 and LINE2 are `geometry--line's."
        ;; Then for y:
        ;; y = m1 * x + c1
 
-       (x              ( / (- c2 c1) (- m1 m2) ))
+       (x              ( / (- c2 c1) (- grad1 grad2) ))
        (y              ( + (* grad1 x) c1 )))
 
 
