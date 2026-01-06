@@ -1,0 +1,26 @@
+#+title: geometry.el
+#+author: Rumen Mitov
+#+date: [2026-01-06 Tue]
+
+
+#+begin_html
+<img alt="GitHub License" src="https://img.shields.io/github/license/rumenmitov/geometry.el">
+#+end_html
+
+[[https://github.com/rumenmitov/geometry.el/actions/workflows/main.yml/badge.svg]]
+
+Simple geometry library in Elisp!
+
+** Installation
+
+Clone this repo and =M-x load-file geometry.el=.
+
+** Tests
+
+The testing suite can be found in _geometry-tests.el_.
+
+To run the tests for this package, run:
+
+#+begin_src shell
+  emacs --batch --load ./geometry-tests.el --funcall ert-run-tests-batch-and-exit
+#+end_src
